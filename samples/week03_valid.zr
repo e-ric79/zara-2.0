@@ -1,0 +1,18 @@
+// Week 3 demo: expressions, conditionals, for, while, do-while, subprograms
+func int fact(int n) {
+    int r = 1;
+    for (int i = n; i > 0; i = i - 1) { r = r * i; }
+    return r;
+}
+func int gcd(int a, int b) {
+    while (b > 0) {
+        int t = b;
+        b = a - (a / b) * b;
+        a = t;
+    }
+    return a;
+}
+int total = 0;
+int k = 3;
+do { total = total + k; k = k - 1; } while (k > 0);
+if (total == 6) total = fact(3); else total = 0;

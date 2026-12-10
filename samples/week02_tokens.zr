@@ -1,0 +1,12 @@
+// Week 2 demo: every token class
+class Counter extends Base {
+    int count;
+    func int next() { count = count + 1; return count; }
+}
+float ratio = 3.14 * 2;
+string msg = "hello\n";
+Array<int> a = new Array<int>(10);
+/* a block
+   comment */
+while (ratio > 1) ratio = ratio / 2;
+if (count == 0) a[0] = -5;

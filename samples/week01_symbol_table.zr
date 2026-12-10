@@ -1,0 +1,26 @@
+// Week 1 demo: different declarations and subprograms
+int counter = 0;
+float rate = 2.5;
+string label = "zara";
+Array<int> scores = new Array<int>(5);
+Stack<float> history = new Stack<float>();
+
+func int add(int a, int b) {
+    int sum = a - (0 - b);
+    return sum;
+}
+
+func float scale(float x) {
+    float counter = x * rate;      // shadows the global 'counter'
+    {
+        int inner = 1;
+        counter = counter * 2.0;
+    }
+    return counter;
+}
+
+class Point {
+    int x;
+    int y;
+    func int total() { return x + y; }
+}

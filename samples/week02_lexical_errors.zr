@@ -1,0 +1,5 @@
+int x = 3 @ 4;
+float f = 3.;
+string s = "never closed;
+string t = "bad \q escape";
+int y = 1; /* comment never closed

@@ -1,0 +1,7 @@
+int a = ;
+if (a > 0 { a = 1; }
+do { a = a - 1; } a = 2;
+func int broken(int x { return x; }
+1 + 2 = 3;
+int ok = 5;
+int last = 1
