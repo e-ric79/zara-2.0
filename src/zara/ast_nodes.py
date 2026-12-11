@@ -12,19 +12,15 @@ from typing import Any
 from zara.diagnostics import Span
 
 
-def _meta() -> Any:
-    return field(default=None, compare=False, repr=False, kw_only=True)
-
-
 @dataclass
 class Node:
-    span: Span | None = _meta()
-    info: Any = _meta()  # semantic annotations for later phases
+    span: Span | None = field(default=None, compare=False, repr=False, kw_only=True)
+    info: Any = field(default=None, compare=False, repr=False, kw_only=True)  # semantic annotations for later phases
 
 
 @dataclass
 class Expr(Node):
-    type: Any = _meta()  # filled by semantic analysis
+    type: Any = field(default=None, compare=False, repr=False, kw_only=True)  # filled by semantic analysis
 
 
 @dataclass

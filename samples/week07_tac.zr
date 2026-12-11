@@ -1,0 +1,18 @@
+// Week 7 demo: TAC for arithmetic, control structures and method calls
+class Account {
+    int balance;
+    func void deposit(int amount) { balance = balance - (0 - amount); }
+    func int get() { return balance; }
+}
+func int max(int a, int b) {
+    if (a > b) return a; else return b;
+}
+Account acc = new Account();
+acc.deposit(40);
+acc.deposit(2);
+int total = acc.get();
+int big = max(7, 12);
+float avg = total / 4.0;
+int k = 3;
+int fact = 1;
+do { fact = fact * k; k = k - 1; } while (k > 0);

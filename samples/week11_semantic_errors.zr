@@ -1,0 +1,8 @@
+// Week 11 demo: syntactically valid, semantically wrong; every error is reported, no code is generated
+class Box { int w; func int area() { return w * w; } }
+Box b = new Box();
+int x = b.height;              // SEM017
+int y = b.area(1);             // SEM007
+float f = "text";              // SEM003
+int z = undefined_name + 1;    // SEM001
+func int g() { }               // SEM010

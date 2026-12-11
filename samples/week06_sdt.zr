@@ -1,0 +1,12 @@
+// Week 6 demo: translation of expressions, loops and subprograms
+func int power(int base, int exp) {
+    int result = 1;
+    for (int i = exp; i > 0; i = i - 1) {
+        result = result * base;
+    }
+    return result;
+}
+int x = 2 * 3 - 4;
+int n = 3;
+while (n > 0) { n = n - 1; }
+int y = power(2, 5);

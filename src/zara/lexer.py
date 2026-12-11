@@ -57,6 +57,8 @@ def tokenize(source: str, reporter: ErrorReporter) -> list[Token]:
         elif kind == "STRING_OPEN":
             reporter.report(Phase.LEXICAL, "LEX002", "unterminated string literal", span,
                             hint="add a closing double quote on the same line")
+            # recovery: treat the literal as closed at the end of the line so the parser sees a value
+            tokens.append(Token(TokenType.STRING, text + '"', span))
         elif kind == "ILLEGAL":
             reporter.report(Phase.LEXICAL, "LEX001", f"illegal character {text!r}", span)
         elif kind == "STRING":

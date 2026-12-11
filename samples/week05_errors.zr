@@ -1,0 +1,15 @@
+int a = "text";                        // SEM003 string into int
+int b = missing + 1;                   // SEM001 undeclared
+float f = 1.5;
+if (f) { a = 1; }                      // SEM005 condition must be int
+func int twice(int n) { return n * 2; }
+int c = twice(1, 2);                   // SEM007 wrong argument count
+int d = twice("x");                    // SEM008 wrong argument type
+func int noreturn(int n) { if (n > 0) return 1; }   // SEM010
+Array<int> arr = new Array<int>(3);
+arr["k"] = 1;                          // SEM011 bad index
+Stack<int> st = new Stack<int>();
+st.push(2.5);                          // SEM012 element type
+int a = 5;                             // SEM002 redeclared
+int z = 8 / 0;                         // SEM020
+int w = a - "s";                       // SEM004

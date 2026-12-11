@@ -1,0 +1,6 @@
+// Week 11 demo: errors from every phase in one file
+int a = 5 @ 2;                 // LEX001 illegal character
+string s = "unterminated;      // LEX002 unterminated string
+int b = (1 + 2;                // SYN missing ')'
+int c = 3 +;                   // SYN missing operand
+int d = 1;

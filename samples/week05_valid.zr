@@ -1,0 +1,33 @@
+// Week 5 demo: correct semantic constructs
+int limit = 3;
+float ratio = 2;                       // int widens to float
+Array<int> data = new Array<int>(4);
+Stack<float> history = new Stack<float>();
+
+func int square(int n) { return n * n; }
+
+func float average(int a, int b) {
+    float sum = a + b;                 // int + int -> int, widened on assignment
+    return sum / 2;
+}
+
+func int find(int n) {
+    int i = 0;
+    while (limit > i) {
+        if (i == n) return i;
+        i = i + 1;
+    }
+    return -1;
+}
+
+class Counter {
+    int count;
+    func void bump() { count = count + 1; }
+    func int get() { return count; }
+}
+
+Counter c = new Counter();
+c.bump();
+data[0] = square(4);
+history.push(average(3, 4));
+int top = find(2);

@@ -1,0 +1,12 @@
+class A { int x; func int f() { return 1; } }
+class B extends A { int x; }                       // SEM015 field redeclared
+class C extends A { func int f(int n) { return n; } }   // SEM016 override with other signature
+class D extends Missing { }                        // SEM014 unknown base
+class E extends E { }                              // SEM014 extends itself
+A a = new Nope();                                  // SEM013 unknown class
+int y = a.nothing;                                 // SEM017 no such field
+int z = a.nothing();                               // SEM017 no such method
+int w = y.x;                                       // SEM018 member of int
+int v = this.x;                                    // SEM019 this outside a method
+A bad = new B();
+B down = new A();                                  // SEM003 a base object is not a derived one

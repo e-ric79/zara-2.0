@@ -1,0 +1,47 @@
+// Week 11 demo: one program that uses every feature of Zara, compiled end to end
+class Account {
+    int balance;
+    func void deposit(int amount) { balance = balance + amount; }
+    func int withdraw(int amount) {
+        if (amount > balance) return 0;      // refused
+        balance = balance - amount;
+        return 1;
+    }
+    func int get() { return balance; }
+}
+
+class Savings extends Account {
+    int rate;                                // percent
+    func void addInterest() { deposit(balance * rate / 100); }
+}
+
+func int fact(int n) {
+    if (n > 1) return n * fact(n - 1);
+    return 1;
+}
+
+func float mean(Array<int> xs, int n) {
+    int total = 0;
+    int i = 0;
+    while (n > i) { total = total + xs[i]; i = i + 1; }
+    return total / n;
+}
+
+Savings s = new Savings();
+s.rate = 10;
+s.deposit(200);
+s.addInterest();
+int ok = s.withdraw(50);
+int refused = s.withdraw(1000);
+int balance = s.get();
+
+Array<int> xs = new Array<int>(3);
+for (int k = 0; 3 > k; k = k + 1) { xs[k] = fact(k + 2); }
+float avg = mean(xs, 3);
+
+Stack<int> history = new Stack<int>();
+history.push(balance);
+history.push(ok);
+int last = history.pop();
+string tag = "ready";
+int same = tag == "ready";

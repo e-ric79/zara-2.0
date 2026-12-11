@@ -1,0 +1,41 @@
+// Week 9 demo: classes, inheritance, overriding, objects and method calls
+class Shape {
+    int sides;
+    func int area() { return 0; }
+    func int describe() { return sides * 100 + area(); }
+}
+
+class Rect extends Shape {
+    int w;
+    int h;
+    func void init(int a, int b) { w = a; h = b; sides = 4; }
+    func int area() { return w * h; }          // overrides Shape.area
+}
+
+class Square extends Rect {
+    func void make(int s) { init(s, s); }
+    func int area() { return w * w; }          // overrides Rect.area
+}
+
+class Tri extends Shape {
+    int base;
+    int height;
+    func void init(int b, int h) { base = b; height = h; sides = 3; }
+    func int area() { return base * height / 2; }
+}
+
+Shape s0 = new Shape();
+Rect r = new Rect();
+r.init(3, 5);
+Square q = new Square();
+q.make(4);
+Tri t = new Tri();
+t.init(6, 5);
+
+Shape p = q;                                   // a Square used as a Shape
+int a0 = s0.area();
+int a1 = r.area();
+int a2 = p.area();                             // dispatches to Square.area
+int d1 = r.describe();                         // describe is inherited, area is the Rect one
+int d2 = q.describe();
+int a3 = t.area();

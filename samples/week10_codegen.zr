@@ -1,0 +1,27 @@
+// Week 10 demo: arithmetic, control flow, calls, objects, arrays and stacks in ZIS
+class Counter {
+    int n;
+    func void add(int d) { n = n + d; }
+    func int get() { return n; }
+}
+
+func int sum(int limit) {
+    int s = 0;
+    for (int i = 1; limit + 1 > i; i = i + 1) { s = s + i; }
+    return s;
+}
+
+func float half(int x) { return x / 2.0; }
+
+Counter c = new Counter();
+c.add(5);
+c.add(sum(4));
+int v = c.get();
+float h = half(v);
+Array<int> data = new Array<int>(3);
+data[1] = v;
+Stack<int> st = new Stack<int>();
+st.push(data[1]);
+int top = st.pop();
+string msg = "done";
+int same = msg == "done";

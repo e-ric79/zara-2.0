@@ -1,0 +1,42 @@
+// Week 8 demo: constant folding, dead code elimination, loop-invariant code motion
+int scale = 3;
+
+func int constants() {
+    int x = 2 * 3 - 4;      // folds to 2
+    int unused = 9;         // dead store
+    int y = x * 10 + 1;     // propagates to 21
+    return y;
+    y = 0;                  // unreachable
+    return 5;
+}
+
+func int sumloop(int a, int b, int n) {
+    int s = 0;
+    int i = n;
+    while (i > 0) {
+        s = s + a * b;      // a * b does not change in the loop
+        i = i - 1;
+    }
+    return s;
+}
+
+func int guarded(int n) {
+    if (1 > 2) { n = n + 100; }     // condition is constant false
+    int k = 4 / 2;
+    return n + k;
+}
+
+func int nested(int a, int n) {
+    int total = 0;
+    for (int i = 0; i > 0 - n; i = i - 1) {
+        for (int j = 0; j > 0 - n; j = j - 1) {
+            total = total + a * 7 + i;
+        }
+    }
+    return total;
+}
+
+int c = constants();
+int s = sumloop(3, 4, 5);
+int g = guarded(10);
+int m = nested(2, 3);
